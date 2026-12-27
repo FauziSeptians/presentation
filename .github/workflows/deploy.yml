@@ -77,7 +77,8 @@ jobs:
               export KUBECONFIG=/etc/rancher/k3s/k3s.yaml
             fi
 
+            kubectl delete deployment/nextjs-app service/nextjs-service -n portfolio --ignore-not-found
             kubectl apply -f ~/deployments/k8s/deployment.yml
-            kubectl rollout restart deployment/nextjs-app -n portfolio
-            kubectl rollout status deployment/nextjs-app -n portfolio --timeout=180s
+            kubectl rollout restart statefulset/portofolio-fauzi -n portfolio
+            kubectl rollout status statefulset/portofolio-fauzi -n portfolio --timeout=180s
           EOF
