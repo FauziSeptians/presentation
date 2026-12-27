@@ -15,34 +15,39 @@ export function WorkSection({
 }) {
   const t = dictionary[locale].work;
 
+  const header = (
+    <div className="mb-10 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div className="space-y-3">
+        <p className="text-xs font-medium tracking-widest text-[var(--accent)] uppercase">
+          {t.eyebrow}
+        </p>
+        <SplitHeading
+          text={t.title}
+          className="max-w-xl text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl"
+        />
+      </div>
+
+      <Link
+        href={`/${locale}/work`}
+        className="inline-flex items-center gap-1 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
+      >
+        <span>{t.viewAll}</span>
+        <ArrowUpRight className="h-4 w-4" />
+      </Link>
+    </div>
+  );
+
   return (
     <section
       id="work"
-      className="border-t border-[var(--border)] py-20 md:py-36"
+      className="border-t border-[var(--border)] py-20 md:py-28"
       aria-labelledby="work-heading"
     >
       <div className="mx-auto max-w-6xl px-6">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div className="space-y-3">
-            <p className="text-xs font-medium tracking-widest text-[var(--accent)] uppercase">
-              {t.eyebrow}
-            </p>
-            <SplitHeading
-              text={t.title}
-              className="max-w-xl text-3xl font-semibold tracking-tight text-[var(--text)] sm:text-4xl"
-            />
-          </div>
-
-          <Link
-            href={`/${locale}/work`}
-            className="inline-flex items-center gap-1 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--accent)]"
-          >
-            <span>{t.viewAll}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
-
-        <HorizontalWorkTrack className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:flex lg:w-max lg:gap-8">
+        <HorizontalWorkTrack
+          header={header}
+          className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:flex lg:w-max lg:gap-8"
+        >
           {projects.map((project) => (
             <article
               key={project.id}

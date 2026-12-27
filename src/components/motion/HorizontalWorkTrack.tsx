@@ -8,9 +8,11 @@ import { useRef, type ReactNode } from 'react';
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 export function HorizontalWorkTrack({
+  header,
   children,
   className = '',
 }: {
+  header?: ReactNode;
   children: ReactNode;
   className?: string;
 }) {
@@ -33,7 +35,7 @@ export function HorizontalWorkTrack({
           ease: 'none',
           scrollTrigger: {
             trigger: container,
-            start: 'top 15%',
+            start: 'top 96px',
             end: () => `+=${getDistance()}`,
             pin: true,
             scrub: 0.6,
@@ -49,6 +51,7 @@ export function HorizontalWorkTrack({
 
   return (
     <div ref={containerRef} className="overflow-hidden">
+      {header}
       <div ref={trackRef} className={className}>
         {children}
       </div>
