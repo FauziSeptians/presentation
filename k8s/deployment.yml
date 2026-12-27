@@ -24,13 +24,17 @@ spec:
           image: muhammadfauzi/nextjs-app:latest
           ports:
             - containerPort: 3000
+          envFrom:
+            - secretRef:
+                name: portofolio-fauzi-env
+                optional: true
           resources:
             requests:
               memory: '256Mi'
               cpu: '100m'
             limits:
-              memory: '512Mi' # Batas aman untuk server pribadi
-              cpu: '250m' # Biar nggak narik semua core server
+              memory: '1Gi'
+              cpu: '500m'
           imagePullPolicy: Always
 ---
 apiVersion: v1
@@ -43,6 +47,6 @@ spec:
   selector:
     app: portofolio-fauzi
   ports:
-    - port: 5000 # Port internal cluster
-      targetPort: 3000 # Port aplikasi di container
+    - port: 5000
+      targetPort: 3000
       nodePort: 30500

@@ -1,42 +1,17 @@
-import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from 'next';
+import { SITE_URL } from '@/constants/site';
+import { locales } from '@/lib/i18n';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-      return [
-            {
-                  url: 'https://fauziseptians.com/',
-                  lastModified: new Date(),
-                  changeFrequency: 'yearly',
-                  priority: 1,
-            },
-            {
-                  url: 'https://fauziseptians.com/#social',
-                  lastModified: new Date(),
-                  changeFrequency: 'yearly',
-                  priority: 0.8,
-            },
-            {
-                  url: 'https://fauziseptians.com/#profile',
-                  lastModified: new Date(),
-                  changeFrequency: 'yearly',
-                  priority: 0.7,
-            },
-            {
-                  url: 'https://fauziseptians.com/#project',
-                  lastModified: new Date(),
-                  changeFrequency: 'yearly',
-                  priority: 0.6,
-            },
-            {
-                  url: 'https://fauziseptians.com/#skill',
-                  lastModified: new Date(),
-                  changeFrequency: 'yearly',
-                  priority: 0.5,
-            },
-            {
-                  url: 'https://fauziseptians.com/#certification',
-                  lastModified: new Date(),
-                  changeFrequency: 'yearly',
-                  priority: 0.4,
-            },
-      ]
+  const routes = ['', '/work', '/writing'];
+  const now = new Date();
+
+  return locales.flatMap((locale) =>
+    routes.map((route) => ({
+      url: `${SITE_URL}/${locale}${route}`,
+      lastModified: now,
+      changeFrequency: route === '' ? ('weekly' as const) : ('monthly' as const),
+      priority: route === '' ? 1 : 0.8,
+    }))
+  );
 }

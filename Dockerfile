@@ -1,33 +1,34 @@
-# Gunakan image resmi Node.js
-FROM node:20-alpine
-
-# Set direktori kerja
+# Stage 1: Dependencies
+FROM node:24-alpine AS deps
+RUN apk add --no-cache libc6-compat
 WORKDIR /app
-
-# Definisikan ARG untuk file environment
-ARG ENV_FILE
-
-# Salin file environment ke dalam image sebagai .env
-COPY ${ENV_FILE} .env
-
-# Salin file dependency
 COPY package*.json ./
+RUN npm ci
 
-# Install dependency
-RUN npm install
-
-# Salin seluruh source code
+# Stage 2: Build Next.js standalone
+FROM node:24-alpine AS builder
+WORKDIR /app
+ENV NEXT_TELEMETRY_DISABLED=1
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-
-# Build aplikasi Next.js
 RUN npm run build
 
-# Expose port default Next.js
+# Stage 3: Production runner (non-root, tanpa .env tertinggal di image)
+FROM node:24-alpine AS runner
+WORKDIR /app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3000
+ENV HOSTNAME="0.0.0.0"
+
+RUN addgroup --system --gid 1001 nodejs \
+  && adduser --system --uid 1001 nextjs
+
+COPY --from=builder /app/public ./public
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+
+USER nextjs
 EXPOSE 3000
 
-# Jalankan aplikasi Next.js
-CMD ["npm", "start"]
-
-
-
-
+CMD ["node", "server.js"]

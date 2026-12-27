@@ -1,42 +1,49 @@
+import { PERSON, SITE_URL } from '@/constants/site';
 import { Metadata } from 'next';
 
+/**
+ * Metadata dasar. Judul/deskripsi dipakai layout (`title.template`, `metadataBase`,
+ * `alternates.canonical`), dan og:image TIDAK lagi menunjuk berkas yang tidak ada:
+ * gambarnya sekarang dihasilkan dinamis oleh src/app/opengraph-image.tsx
+ * (sebelumnya meta menunjuk /og-image.jpg yang memang tidak pernah ada → preview
+ * tautan rusak).
+ */
 export const metadataValue: Metadata = {
-  title: 'Fauziseptians – Sotware Developer',
+  title: 'Fauzi Septians — Software Developer',
   description:
-    'Portofolio digital Fauzi Septians, seorang software developer yang fokus pada desain modern, performa tinggi, dan pengalaman pengguna yang optimal.',
+    'Portofolio digital Fauzi Septians, software developer yang fokus pada frontend: React, Next.js, microfrontend, performa, dan pengalaman pengguna yang rapi.',
   keywords: [
     'software developer',
-    'FE',
+    'frontend developer',
     'muhammad fauzi septiana putra',
     'Fauziseptians',
     'Fauzi Septians',
-    'Frontend Developer',
     'Web Developer',
     'React',
     'Next.js',
+    'TypeScript',
     'Tailwind CSS',
+    'Microfrontend',
     'Portofolio Developer',
-    'UI Engineer',
-    'JavaScript',
-    'CSS',
   ],
-  authors: [{ name: 'Fauzi Septians', url: 'https://fauziseptians.com' }],
-  creator: 'Fauzi Septians',
+  authors: [{ name: PERSON.name, url: SITE_URL }],
+  creator: PERSON.shortName,
+  publisher: PERSON.shortName,
+  category: 'technology',
+  robots: { index: true, follow: true },
   openGraph: {
-    title: 'Fauziseptians – Software Developer',
-    description:
-      'Lihat karya dan pengalaman Fauzi Septians sebagai software developer yang berfokus pada UI modern dan performa tinggi.',
-    url: 'https://fauziseptians.com',
-    siteName: 'Fauziseptians Portfolio',
-    images: [
-      {
-        url: 'https://fauziseptians.com/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'Fauzi Septians Portfolio',
-      },
-    ],
-    locale: 'id_ID',
     type: 'website',
+    url: SITE_URL,
+    siteName: 'Fauzi Septians Portfolio',
+    title: 'Fauzi Septians — Software Developer',
+    description:
+      'Lihat karya dan pengalaman Fauzi Septians: modul perbankan digital, microfrontend, dan UI modern yang terukur.',
+    locale: 'id_ID',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Fauzi Septians — Software Developer',
+    description:
+      'Portofolio Fauzi Septians: frontend engineer untuk produk perbankan digital.',
   },
 };

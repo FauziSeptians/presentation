@@ -1,41 +1,8 @@
+import { withPayload } from '@payloadcms/next/withPayload';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  turbopack: {
-    resolveAlias: {
-      fs: {
-        browser: './empty.ts',
-      },
-    },
-  },
-  webpack(config) {
-    const fileLoaderRule = config.module.rules.find(
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      (rule: any) =>
-        typeof rule !== 'string' &&
-        rule.test instanceof RegExp &&
-        rule.test.test('.svg')
-    );
-
-    if (fileLoaderRule) {
-      config.module.rules.push(
-        {
-          ...fileLoaderRule,
-          test: /\.svg$/i,
-          resourceQuery: /url/,
-        },
-        {
-          test: /\.svg$/i,
-          issuer: /\.[jt]sx?$/,
-          resourceQuery: { not: [/url/] },
-          use: ['@svgr/webpack'],
-        }
-      );
-      fileLoaderRule.exclude = /\.svg$/i;
-    }
-
-    return config;
-  },
+  output: 'standalone',
   compress: true,
   poweredByHeader: false,
   generateEtags: false,
@@ -43,8 +10,17 @@ const nextConfig: NextConfig = {
     keepAlive: false,
   },
   images: {
-    domains: ['assets.fauziseptians.com'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'assets.fauziseptians.com',
+      },
+      {
+        protocol: 'https',
+        hostname: '**.fauziseptians.com',
+      },
+    ],
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig);
