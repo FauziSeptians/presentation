@@ -291,8 +291,8 @@ export async function seed() {
       name: 'Muhammad Fauzi',
       role: 'Software Developer',
       tagline: 'Building fast, server-first web products with clean architecture.',
-      externalPhotoUrl: 'https://assets.fauziseptians.com/images/profile.webp',
-      cvUrl: '/cv.pdf',
+      externalPhotoUrl: 'https://assets.fauziseptians.com/portofolio/images-porto.webp',
+      cvUrl: '/files/cv_new.pdf',
     },
   });
   await payload.updateGlobal({

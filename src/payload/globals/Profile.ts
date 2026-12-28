@@ -39,7 +39,7 @@ export const Profile: GlobalConfig = {
     {
       name: 'externalPhotoUrl',
       type: 'text',
-      defaultValue: 'https://assets.fauziseptians.com/images/profile.webp',
+      defaultValue: 'https://assets.fauziseptians.com/portofolio/images-porto.webp',
     },
     {
       name: 'cvFile',
@@ -49,7 +49,7 @@ export const Profile: GlobalConfig = {
     {
       name: 'cvUrl',
       type: 'text',
-      defaultValue: '/cv.pdf',
+      defaultValue: '/files/cv_new.pdf',
     },
   ],
 };

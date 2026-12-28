@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Navbar } from '@/components/layout/Navbar';
+import { PortfolioIntroScroll } from '@/components/motion/PortfolioIntroScroll';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ContactSection } from '@/features/contact/ContactSection';
 import { CredentialsSection } from '@/features/credentials/CredentialsSection';
@@ -69,6 +70,9 @@ export default async function LocaleHomePage({ params }: Props) {
       <JsonLd profile={profile} contact={contact} />
       <Navbar name={profile.name} locale={locale} />
       <main>
+        <PortfolioIntroScroll
+          scrollLabel={locale === 'id' ? 'Gulir untuk masuk' : 'Scroll to explore'}
+        />
         <HeroSection profile={profile} locale={locale} />
         {site.showExperience && (
           <ExperienceSection experiences={experiences} locale={locale} />

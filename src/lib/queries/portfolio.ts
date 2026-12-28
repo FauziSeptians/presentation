@@ -390,8 +390,8 @@ export const getProfile = (locale: Locale) =>
           locale === 'id'
             ? 'Membangun aplikasi web cepat berbasis server dengan arsitektur rapi.'
             : 'Building fast, server-first web products with clean architecture.',
-        photoUrl: 'https://assets.fauziseptians.com/images/profile.webp',
-        cvUrl: '/cv.pdf',
+        photoUrl: 'https://assets.fauziseptians.com/portofolio/images-porto.webp',
+        cvUrl: '/files/cv_new.pdf',
       };
       try {
         const payload = await getPayload({ config });
