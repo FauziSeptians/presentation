@@ -72,8 +72,9 @@ export default async function LocaleHomePage({ params }: Props) {
       <main>
         <PortfolioIntroScroll
           scrollLabel={locale === 'id' ? 'Gulir untuk masuk' : 'Scroll to explore'}
-        />
-        <HeroSection profile={profile} locale={locale} />
+        >
+          <HeroSection profile={profile} locale={locale} />
+        </PortfolioIntroScroll>
         {site.showExperience && (
           <ExperienceSection experiences={experiences} locale={locale} />
         )}
