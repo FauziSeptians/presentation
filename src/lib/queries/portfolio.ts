@@ -4,6 +4,7 @@ import config from '@payload-config';
 import blogData from '@/data/blog-data.json';
 import certificatesData from '@/data/certificates-data.json';
 import credentialData from '@/data/credential-data.json';
+import { experienceData } from '@/data/experience-data';
 import portofolioData from '@/data/portofolio-data.json';
 
 export type Locale = 'en' | 'id';
@@ -27,6 +28,16 @@ export type PortfolioCertificate = {
   platform: string;
   url: string;
   featured: boolean;
+};
+
+export type PortfolioExperience = {
+  id: string;
+  company: string;
+  companyShort: string;
+  role: string;
+  period: string;
+  type: 'fulltime' | 'intern';
+  highlights: string[];
 };
 
 export type PortfolioSkill = {
@@ -68,6 +79,7 @@ export type PortfolioSite = {
   seoDescription: string;
   ogImageUrl?: string;
   showWork: boolean;
+  showExperience: boolean;
   showStack: boolean;
   showCredentials: boolean;
   showContact: boolean;
@@ -257,6 +269,50 @@ export const getCertificates = (locale: Locale, featuredOnly = false) =>
     { tags: ['certificates'] }
   )();
 
+function getFallbackExperiences(): PortfolioExperience[] {
+  return [...experienceData].reverse().map((exp, i) => ({
+    id: `fallback-exp-${i}`,
+    company: exp.company,
+    companyShort: exp.companyShort,
+    role: exp.role,
+    period: exp.period,
+    type: exp.type,
+    highlights: exp.descriptions.slice(0, 4),
+  }));
+}
+
+export const getExperiences = (locale: Locale) =>
+  unstable_cache(
+    async (): Promise<PortfolioExperience[]> => {
+      try {
+        const payload = await getPayload({ config });
+        const result = await payload.find({
+          collection: 'experiences',
+          locale,
+          overrideAccess: false,
+          sort: 'order',
+          limit: 20,
+        });
+        if (result.docs.length === 0) return getFallbackExperiences();
+        return result.docs.map((doc) => ({
+          id: String(doc.id),
+          company: doc.company,
+          companyShort: doc.companyShort,
+          role: doc.role,
+          period: doc.period,
+          type: doc.type as 'fulltime' | 'intern',
+          highlights: Array.isArray(doc.highlights)
+            ? doc.highlights.map((h: { text?: string }) => h.text || '').filter(Boolean)
+            : [],
+        }));
+      } catch {
+        return getFallbackExperiences();
+      }
+    },
+    ['experiences', locale],
+    { tags: ['experiences'] }
+  )();
+
 export const getSkills = () =>
   unstable_cache(
     async (): Promise<PortfolioSkill[]> => {
@@ -406,6 +462,7 @@ export const getSite = (locale: Locale) =>
             ? 'Software developer yang membangun aplikasi web cepat, aksesibel, dan berbasis server.'
             : 'Full-stack & frontend software developer crafting fast, accessible, server-first web applications.',
         showWork: true,
+        showExperience: true,
         showStack: true,
         showCredentials: true,
         showContact: true,
@@ -423,6 +480,7 @@ export const getSite = (locale: Locale) =>
           seoDescription: doc.seoDescription || fallback.seoDescription,
           ogImageUrl: ogImageUrl || undefined,
           showWork: doc.showWork ?? true,
+          showExperience: doc.showExperience ?? true,
           showStack: doc.showStack ?? true,
           showCredentials: doc.showCredentials ?? true,
           showContact: doc.showContact ?? true,

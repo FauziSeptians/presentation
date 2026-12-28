@@ -21,6 +21,12 @@ export const dictionary = {
       contactMe: 'Contact Me',
       available: 'Available for selected projects',
     },
+    experience: {
+      eyebrow: 'Career Journey',
+      title: 'Growing from intern to building enterprise banking systems.',
+      fulltime: 'Full-time',
+      intern: 'Internship',
+    },
     work: {
       eyebrow: 'Selected Work',
       title: 'Projects built for speed and clarity.',
@@ -63,6 +69,12 @@ export const dictionary = {
       downloadCv: 'Unduh CV',
       contactMe: 'Hubungi Saya',
       available: 'Terbuka untuk kolaborasi terpilih',
+    },
+    experience: {
+      eyebrow: 'Perjalanan Karir',
+      title: 'Bertumbuh dari intern hingga membangun sistem perbankan skala enterprise.',
+      fulltime: 'Full-time',
+      intern: 'Magang',
     },
     work: {
       eyebrow: 'Karya Pilihan',

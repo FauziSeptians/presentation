@@ -6,6 +6,7 @@ import { s3Storage } from '@payloadcms/storage-s3';
 import { buildConfig } from 'payload';
 import sharp from 'sharp';
 import { Certificates } from './payload/collections/Certificates';
+import { Experiences } from './payload/collections/Experiences';
 import { Media } from './payload/collections/Media';
 import { Posts } from './payload/collections/Posts';
 import { Projects } from './payload/collections/Projects';
@@ -33,7 +34,7 @@ export default buildConfig({
     defaultLocale: 'en',
     fallback: true,
   },
-  collections: [Users, Media, Projects, Certificates, Skills, Posts],
+  collections: [Users, Media, Projects, Experiences, Certificates, Skills, Posts],
   globals: [Profile, Contact, Site],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || 'dev-payload-secret-change-in-production',

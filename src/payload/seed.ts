@@ -4,6 +4,7 @@ import config from '../payload.config';
 import blogData from '../data/blog-data.json';
 import certificatesData from '../data/certificates-data.json';
 import credentialData from '../data/credential-data.json';
+import { experienceData } from '../data/experience-data';
 import portofolioData from '../data/portofolio-data.json';
 
 function slugify(input: string): string {
@@ -158,6 +159,38 @@ export async function seed() {
     }
   }
 
+  // Seed Experiences (chronological from start of career)
+  const chronologicalExperiences = [...experienceData].reverse();
+  for (let i = 0; i < chronologicalExperiences.length; i++) {
+    const exp = chronologicalExperiences[i];
+    const existing = await payload.find({
+      collection: 'experiences',
+      where: {
+        and: [
+          { company: { equals: exp.company } },
+          { period: { equals: exp.period } },
+        ],
+      },
+      limit: 1,
+    });
+
+    if (existing.totalDocs === 0) {
+      await payload.create({
+        collection: 'experiences',
+        locale: 'en',
+        data: {
+          company: exp.company,
+          companyShort: exp.companyShort,
+          role: exp.role,
+          period: exp.period,
+          type: exp.type,
+          highlights: exp.descriptions.slice(0, 4).map((text) => ({ text })),
+          order: i + 1,
+        },
+      });
+    }
+  }
+
   // Seed Certificates
   for (let i = 0; i < certificatesData.length; i++) {
     const cert = certificatesData[i];
@@ -298,6 +331,7 @@ export async function seed() {
       seoDescription:
         'Full-stack & frontend software developer crafting fast, accessible, server-first web applications.',
       showWork: true,
+      showExperience: true,
       showStack: true,
       showCredentials: true,
       showContact: true,

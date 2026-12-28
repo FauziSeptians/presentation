@@ -4,6 +4,7 @@ import { Navbar } from '@/components/layout/Navbar';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { ContactSection } from '@/features/contact/ContactSection';
 import { CredentialsSection } from '@/features/credentials/CredentialsSection';
+import { ExperienceSection } from '@/features/experience/ExperienceSection';
 import { HeroSection } from '@/features/hero/HeroSection';
 import { StackSection } from '@/features/stack/StackSection';
 import { WorkSection } from '@/features/work/WorkSection';
@@ -11,6 +12,7 @@ import { isValidLocale } from '@/lib/i18n';
 import {
   getCertificates,
   getContact,
+  getExperiences,
   getProfile,
   getProjects,
   getSite,
@@ -52,8 +54,9 @@ export default async function LocaleHomePage({ params }: Props) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
 
-  const [profile, projects, skills, certificates, contact, site] = await Promise.all([
+  const [profile, experiences, projects, skills, certificates, contact, site] = await Promise.all([
     getProfile(locale),
+    getExperiences(locale),
     getProjects(locale, true),
     getSkills(),
     getCertificates(locale, true),
@@ -67,6 +70,9 @@ export default async function LocaleHomePage({ params }: Props) {
       <Navbar name={profile.name} locale={locale} />
       <main>
         <HeroSection profile={profile} locale={locale} />
+        {site.showExperience && (
+          <ExperienceSection experiences={experiences} locale={locale} />
+        )}
         {site.showWork && <WorkSection projects={projects} locale={locale} />}
         {site.showStack && <StackSection skills={skills} locale={locale} />}
         {site.showCredentials && (

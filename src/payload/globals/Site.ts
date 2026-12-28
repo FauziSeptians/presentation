@@ -36,6 +36,11 @@ export const Site: GlobalConfig = {
       defaultValue: true,
     },
     {
+      name: 'showExperience',
+      type: 'checkbox',
+      defaultValue: true,
+    },
+    {
       name: 'showStack',
       type: 'checkbox',
       defaultValue: true,
