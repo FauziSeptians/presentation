@@ -33,6 +33,7 @@ export type PortfolioSkill = {
   id: string;
   name: string;
   category: string;
+  iconUrl?: string;
   featured: boolean;
 };
 
@@ -117,19 +118,52 @@ function getFallbackCertificates(): PortfolioCertificate[] {
   }));
 }
 
+const skillIconByName: Record<string, string> = {
+  JavaScript: '/icons/js.svg',
+  TypeScript: '/icons/typescript.svg',
+  HTML: '/icons/html5.svg',
+  CSS: '/icons/css.svg',
+  'Next.js': '/icons/nextjs2.svg',
+  React: '/icons/react.svg',
+  'React.js': '/icons/react.svg',
+  'Tailwind CSS': '/icons/tailwind.svg',
+  'React Query': '/icons/reactquery.svg',
+  Zustand: '/icons/zustand.svg',
+  Axios: '/icons/axios.svg',
+  i18n: '/icons/i18n.svg',
+  Vite: '/icons/vite.svg',
+  Storybook: '/icons/storybook.svg',
+  PostgreSQL: '/icons/postgres.svg',
+  SQL: '/icons/sql.svg',
+  Redis: '/icons/redis.svg',
+  Swagger: '/icons/swagger.svg',
+  Docker: '/icons/docker.svg',
+  Nginx: '/icons/nginx.svg',
+  'GitHub Actions': '/icons/github-actions.svg',
+  Git: '/icons/git.svg',
+  GitHub: '/icons/github.svg',
+  GitLab: '/icons/gitlab.svg',
+  Vitest: '/icons/vitest.svg',
+  ESLint: '/icons/eslint.svg',
+  Prettier: '/icons/prettier.svg',
+  Husky: '/icons/husky.svg',
+  Postman: '/icons/postman.svg',
+  SonarQube: '/icons/sonarqube.svg',
+  Sentry: '/icons/sentry.svg',
+  Markdown: '/icons/markdown.svg',
+  'VS Code': '/icons/vscode.svg',
+};
+
 function getFallbackSkills(): PortfolioSkill[] {
-  return [
-    { id: 's1', name: 'Next.js', category: 'frontend', featured: true },
-    { id: 's2', name: 'React', category: 'frontend', featured: true },
-    { id: 's3', name: 'TypeScript', category: 'frontend', featured: true },
-    { id: 's4', name: 'Tailwind CSS', category: 'frontend', featured: true },
-    { id: 's5', name: 'Payload CMS', category: 'backend', featured: true },
-    { id: 's6', name: 'PostgreSQL', category: 'backend', featured: true },
-    { id: 's7', name: 'Redis', category: 'backend', featured: true },
-    { id: 's8', name: 'Docker', category: 'devops', featured: true },
-    { id: 's9', name: 'Kubernetes (k3s)', category: 'devops', featured: true },
-    { id: 's10', name: 'GitHub Actions', category: 'devops', featured: true },
-  ];
+  return Object.entries(skillIconByName)
+    .filter(([name]) => name !== 'React')
+    .map(([name, iconUrl], i) => ({
+      id: `skill-${i + 1}`,
+      name,
+      category: 'tools',
+      iconUrl,
+      featured: true,
+    }));
 }
 
 function getFallbackPosts(locale: Locale): PortfolioPost[] {
@@ -232,16 +266,23 @@ export const getSkills = () =>
           collection: 'skills',
           overrideAccess: false,
           sort: 'order',
-          limit: 10,
+          limit: 50,
           where: { featured: { equals: true } },
         });
         if (result.docs.length === 0) return getFallbackSkills();
-        return result.docs.map((doc) => ({
-          id: String(doc.id),
-          name: doc.name,
-          category: doc.category,
-          featured: Boolean(doc.featured),
-        }));
+        return result.docs.map((doc) => {
+          const { url } = resolveMediaUrl(
+            doc.logo,
+            doc.iconUrl || skillIconByName[doc.name]
+          );
+          return {
+            id: String(doc.id),
+            name: doc.name,
+            category: doc.category,
+            iconUrl: url || undefined,
+            featured: Boolean(doc.featured),
+          };
+        });
       } catch {
         return getFallbackSkills();
       }

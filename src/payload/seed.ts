@@ -49,18 +49,46 @@ const projectTranslationsId: Record<string, { title: string; summary: string }> 
   },
 };
 
-const featuredSkillsSeed = [
-  { name: 'Next.js', category: 'frontend', order: 1, featured: true },
-  { name: 'React', category: 'frontend', order: 2, featured: true },
-  { name: 'TypeScript', category: 'frontend', order: 3, featured: true },
-  { name: 'Tailwind CSS', category: 'frontend', order: 4, featured: true },
-  { name: 'Payload CMS', category: 'backend', order: 5, featured: true },
-  { name: 'PostgreSQL', category: 'backend', order: 6, featured: true },
-  { name: 'Redis', category: 'backend', order: 7, featured: true },
-  { name: 'Docker', category: 'devops', order: 8, featured: true },
-  { name: 'Kubernetes (k3s)', category: 'devops', order: 9, featured: true },
-  { name: 'GitHub Actions', category: 'devops', order: 10, featured: true },
-] as const;
+const featuredSkillsSeed: Array<{
+  name: string;
+  category: 'frontend' | 'backend' | 'devops' | 'tools';
+  iconUrl: string;
+  order: number;
+  featured: boolean;
+}> = [
+  { name: 'JavaScript', category: 'frontend', iconUrl: '/icons/js.svg', order: 1, featured: true },
+  { name: 'TypeScript', category: 'frontend', iconUrl: '/icons/typescript.svg', order: 2, featured: true },
+  { name: 'HTML', category: 'frontend', iconUrl: '/icons/html5.svg', order: 3, featured: true },
+  { name: 'CSS', category: 'frontend', iconUrl: '/icons/css.svg', order: 4, featured: true },
+  { name: 'Next.js', category: 'frontend', iconUrl: '/icons/nextjs2.svg', order: 5, featured: true },
+  { name: 'React.js', category: 'frontend', iconUrl: '/icons/react.svg', order: 6, featured: true },
+  { name: 'Tailwind CSS', category: 'frontend', iconUrl: '/icons/tailwind.svg', order: 7, featured: true },
+  { name: 'React Query', category: 'frontend', iconUrl: '/icons/reactquery.svg', order: 8, featured: true },
+  { name: 'Zustand', category: 'frontend', iconUrl: '/icons/zustand.svg', order: 9, featured: true },
+  { name: 'Axios', category: 'frontend', iconUrl: '/icons/axios.svg', order: 10, featured: true },
+  { name: 'i18n', category: 'frontend', iconUrl: '/icons/i18n.svg', order: 11, featured: true },
+  { name: 'Vite', category: 'frontend', iconUrl: '/icons/vite.svg', order: 12, featured: true },
+  { name: 'Storybook', category: 'frontend', iconUrl: '/icons/storybook.svg', order: 13, featured: true },
+  { name: 'PostgreSQL', category: 'backend', iconUrl: '/icons/postgres.svg', order: 14, featured: true },
+  { name: 'SQL', category: 'backend', iconUrl: '/icons/sql.svg', order: 15, featured: true },
+  { name: 'Redis', category: 'backend', iconUrl: '/icons/redis.svg', order: 16, featured: true },
+  { name: 'Swagger', category: 'backend', iconUrl: '/icons/swagger.svg', order: 17, featured: true },
+  { name: 'Docker', category: 'devops', iconUrl: '/icons/docker.svg', order: 18, featured: true },
+  { name: 'Nginx', category: 'devops', iconUrl: '/icons/nginx.svg', order: 19, featured: true },
+  { name: 'GitHub Actions', category: 'devops', iconUrl: '/icons/github-actions.svg', order: 20, featured: true },
+  { name: 'Git', category: 'tools', iconUrl: '/icons/git.svg', order: 21, featured: true },
+  { name: 'GitHub', category: 'tools', iconUrl: '/icons/github.svg', order: 22, featured: true },
+  { name: 'GitLab', category: 'tools', iconUrl: '/icons/gitlab.svg', order: 23, featured: true },
+  { name: 'Vitest', category: 'tools', iconUrl: '/icons/vitest.svg', order: 24, featured: true },
+  { name: 'ESLint', category: 'tools', iconUrl: '/icons/eslint.svg', order: 25, featured: true },
+  { name: 'Prettier', category: 'tools', iconUrl: '/icons/prettier.svg', order: 26, featured: true },
+  { name: 'Husky', category: 'tools', iconUrl: '/icons/husky.svg', order: 27, featured: true },
+  { name: 'Postman', category: 'tools', iconUrl: '/icons/postman.svg', order: 28, featured: true },
+  { name: 'SonarQube', category: 'tools', iconUrl: '/icons/sonarqube.svg', order: 29, featured: true },
+  { name: 'Sentry', category: 'tools', iconUrl: '/icons/sentry.svg', order: 30, featured: true },
+  { name: 'Markdown', category: 'tools', iconUrl: '/icons/markdown.svg', order: 31, featured: true },
+  { name: 'VS Code', category: 'tools', iconUrl: '/icons/vscode.svg', order: 32, featured: true },
+];
 
 export async function seed() {
   const payload = await getPayload({ config });
@@ -168,7 +196,17 @@ export async function seed() {
         data: {
           name: skill.name,
           category: skill.category,
+          iconUrl: skill.iconUrl,
           featured: skill.featured,
+          order: skill.order,
+        },
+      });
+    } else if (!existing.docs[0].iconUrl) {
+      await payload.update({
+        collection: 'skills',
+        id: existing.docs[0].id,
+        data: {
+          iconUrl: skill.iconUrl,
           order: skill.order,
         },
       });

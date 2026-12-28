@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Reveal } from '@/components/motion/Reveal';
 import { SplitHeading } from '@/components/motion/SplitHeading';
 import { dictionary } from '@/lib/i18n';
@@ -19,7 +20,7 @@ export function StackSection({
       aria-labelledby="stack-heading"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 md:grid-cols-12">
-        <div className="space-y-3 md:col-span-5">
+        <div className="space-y-3 md:col-span-4">
           <p className="text-xs font-medium tracking-widest text-[var(--accent)] uppercase">
             {t.eyebrow}
           </p>
@@ -29,14 +30,24 @@ export function StackSection({
           />
         </div>
 
-        <div className="md:col-span-7">
-          <Reveal stagger={0.05} className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="md:col-span-8">
+          <Reveal stagger={0.025} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {skills.map((skill) => (
               <div
                 key={skill.id}
-                className="flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3.5 text-sm font-medium text-[var(--text)]"
+                className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)]"
               >
-                <span>{skill.name}</span>
+                {skill.iconUrl && (
+                  <Image
+                    src={skill.iconUrl}
+                    alt=""
+                    width={20}
+                    height={20}
+                    unoptimized
+                    className="h-5 w-5 shrink-0 object-contain"
+                  />
+                )}
+                <span className="truncate">{skill.name}</span>
               </div>
             ))}
           </Reveal>

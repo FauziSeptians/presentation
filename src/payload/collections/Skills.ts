@@ -39,6 +39,13 @@ export const Skills: CollectionConfig = {
       relationTo: 'media',
     },
     {
+      name: 'iconUrl',
+      type: 'text',
+      admin: {
+        description: 'Path ikon lokal (/icons/...) atau URL eksternal jika belum upload ke Media.',
+      },
+    },
+    {
       name: 'featured',
       type: 'checkbox',
       defaultValue: true,
