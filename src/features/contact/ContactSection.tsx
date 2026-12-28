@@ -60,10 +60,10 @@ export function ContactSection({
                   href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 transition-colors hover:text-[var(--text)]"
+                  className="group inline-flex items-center gap-1 transition-all duration-200 hover:-translate-y-0.5 hover:text-[var(--text)]"
                 >
                   <span>{social.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               ))}
             </div>

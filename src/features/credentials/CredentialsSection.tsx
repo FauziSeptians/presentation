@@ -38,9 +38,9 @@ export function CredentialsSection({
                 href={cert.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-4 py-4 transition-colors hover:text-[var(--accent)]"
+                className="group flex items-center justify-between gap-4 rounded-lg px-2 py-4 transition-all duration-200 hover:bg-[var(--surface)] hover:px-3 hover:text-[var(--accent)]"
               >
-                <div className="min-w-0">
+                <div className="min-w-0 transition-transform duration-200 group-hover:translate-x-1">
                   <p className="truncate text-base font-medium text-[var(--text)] group-hover:text-[var(--accent)]">
                     {cert.title}
                   </p>
@@ -48,7 +48,7 @@ export function CredentialsSection({
                 </div>
                 <span className="inline-flex shrink-0 items-center gap-1 text-xs font-medium text-[var(--muted)] group-hover:text-[var(--accent)]">
                   {t.verify}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </span>
               </a>
             ))}

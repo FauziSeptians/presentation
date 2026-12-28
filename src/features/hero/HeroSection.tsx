@@ -54,17 +54,17 @@ export function HeroSection({
                 href={profile.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] transition-opacity hover:opacity-90"
+                className="group inline-flex items-center gap-2 rounded-full bg-[var(--text)] px-5 py-2.5 text-sm font-medium text-[var(--bg)] transition-all duration-200 hover:-translate-y-0.5 hover:opacity-90 active:scale-95"
               >
-                <Download className="h-4 w-4" />
+                <Download className="h-4 w-4 transition-transform duration-200 group-hover:translate-y-0.5" />
                 <span>{t.downloadCv}</span>
               </a>
               <Link
                 href={`/${locale}/#contact`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="group inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-5 py-2.5 text-sm font-medium text-[var(--text)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95"
               >
                 <span>{t.contactMe}</span>
-                <ArrowUpRight className="h-4 w-4" />
+                <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </Link>
             </div>
           </div>
@@ -72,14 +72,14 @@ export function HeroSection({
 
         {/* Layer 3: Photo */}
         <ParallaxLayer speed={0.22} className="md:col-span-5">
-          <div className="hero-enter relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          <div className="hero-enter group relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--accent)]">
             <Image
               src={profile.photoUrl}
               alt={`${profile.name} — ${profile.role}`}
               fill
               priority
               sizes="(max-width: 768px) 90vw, 384px"
-              className="object-cover"
+              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
             />
           </div>
         </ParallaxLayer>

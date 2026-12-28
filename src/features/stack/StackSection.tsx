@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { HoverCard } from '@/components/motion/HoverCard';
 import { Reveal } from '@/components/motion/Reveal';
 import { SplitHeading } from '@/components/motion/SplitHeading';
 import { dictionary } from '@/lib/i18n';
@@ -33,22 +34,24 @@ export function StackSection({
         <div className="md:col-span-8">
           <Reveal stagger={0.025} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
             {skills.map((skill) => (
-              <div
+              <HoverCard
                 key={skill.id}
-                className="flex items-center gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-3.5 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--accent)]"
+                className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--accent)]"
               >
-                {skill.iconUrl && (
-                  <Image
-                    src={skill.iconUrl}
-                    alt=""
-                    width={20}
-                    height={20}
-                    unoptimized
-                    className="h-5 w-5 shrink-0 object-contain"
-                  />
-                )}
-                <span className="truncate">{skill.name}</span>
-              </div>
+                <div className="relative z-10 flex items-center gap-3 px-3.5 py-3 text-sm font-medium text-[var(--text)]">
+                  {skill.iconUrl && (
+                    <Image
+                      src={skill.iconUrl}
+                      alt=""
+                      width={20}
+                      height={20}
+                      unoptimized
+                      className="h-5 w-5 shrink-0 object-contain transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6"
+                    />
+                  )}
+                  <span className="truncate">{skill.name}</span>
+                </div>
+              </HoverCard>
             ))}
           </Reveal>
         </div>
