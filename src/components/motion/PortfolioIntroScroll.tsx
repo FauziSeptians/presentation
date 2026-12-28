@@ -109,17 +109,18 @@ export function PortfolioIntroScroll({ scrollLabel }: { scrollLabel: string }) {
       />
 
       <div ref={wordRef} className="text-center">
-        <p className="mb-4 font-mono text-xs tracking-[0.35em] text-[var(--accent)] uppercase">
-          Muhammad Fauzi
-        </p>
+        <div className="glass-surface mb-6 inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-4 py-1.5 font-mono text-[11px] tracking-[0.28em] text-[var(--muted)] uppercase">
+          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)] shadow-[0_0_8px_var(--accent)]" />
+          <span>Muhammad Fauzi</span>
+        </div>
         <div
           aria-label={TARGET_WORD}
-          className="flex items-center justify-center gap-1 font-mono text-4xl font-bold tracking-[0.14em] text-[var(--text)] sm:gap-2 sm:text-6xl md:text-7xl lg:text-8xl"
+          className="flex flex-wrap items-center justify-center gap-1.5 font-mono text-3xl font-bold tracking-[0.12em] text-[var(--text)] sm:gap-2.5 sm:text-6xl md:text-7xl lg:text-8xl"
         >
           {chars.map((char, index) => (
             <span
               key={index}
-              className="inline-block min-w-[0.75em] text-center transition-colors duration-150"
+              className="glass-surface inline-flex h-[1.35em] min-w-[1.05em] items-center justify-center rounded-xl border border-[var(--border)] text-center transition-colors duration-150"
             >
               {char}
             </span>

@@ -38,26 +38,31 @@ export function ExperienceSection({
                 <span
                   data-timeline-dot
                   aria-hidden="true"
-                  className="absolute top-6 -left-8 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--accent)] bg-[var(--bg)] text-[10px] font-semibold text-[var(--accent)] md:-left-10"
+                  className="absolute top-6 -left-8 flex h-6 w-6 items-center justify-center rounded-full border border-[var(--accent)] bg-[var(--bg)] text-[10px] font-semibold text-[var(--accent)] ring-4 ring-[var(--accent-soft)] md:-left-10"
                 >
                   {index + 1}
                 </span>
 
-                <HoverCard className="group rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--accent)]">
+                <HoverCard className="glass-surface group rounded-2xl border border-[var(--border)] transition-colors duration-300 hover:border-[var(--accent)]">
                   <article className="relative z-10 space-y-4 p-6">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-lg font-semibold tracking-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
-                          {exp.role}
-                        </h3>
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="text-lg font-semibold tracking-tight text-[var(--text)] transition-colors group-hover:text-[var(--accent)]">
+                            {exp.role}
+                          </h3>
+                          <span className="rounded-md bg-[var(--accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--accent)]">
+                            {exp.companyShort}
+                          </span>
+                        </div>
                         <p className="text-sm font-medium text-[var(--muted)]">{exp.company}</p>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-xs text-[var(--muted)]">
+                        <span className="rounded-full border border-[var(--border)] bg-[var(--bg)]/60 px-2.5 py-0.5 text-xs text-[var(--muted)]">
                           {exp.type === 'intern' ? t.intern : t.fulltime}
                         </span>
-                        <span className="font-mono text-xs text-[var(--accent)]">
+                        <span className="rounded-full border border-[var(--accent)]/30 bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-xs text-[var(--accent)]">
                           {exp.period}
                         </span>
                       </div>

@@ -32,8 +32,11 @@ export function HeroSection({
         {/* Layer 2: Text */}
         <ParallaxLayer speed={0.14} className="md:col-span-7">
           <div className="hero-enter space-y-6">
-            <p className="inline-flex items-center gap-2 text-xs font-medium tracking-widest text-[var(--accent)] uppercase">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            <p className="glass-surface inline-flex items-center gap-2 rounded-full border border-[var(--border)] px-3.5 py-1.5 text-xs font-medium tracking-wide text-[var(--text)]">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
               {t.available}
             </p>
 
@@ -42,7 +45,9 @@ export function HeroSection({
               className="text-4xl font-semibold tracking-tight text-[var(--text)] sm:text-5xl lg:text-6xl"
             >
               {profile.name}
-              <span className="block text-[var(--muted)]">{profile.role}</span>
+              <span className="mt-1 block bg-gradient-to-r from-[var(--text)] via-[var(--accent)] to-[var(--muted)] bg-clip-text text-transparent">
+                {profile.role}
+              </span>
             </h1>
 
             <p className="max-w-xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
@@ -72,15 +77,17 @@ export function HeroSection({
 
         {/* Layer 3: Photo */}
         <ParallaxLayer speed={0.22} className="md:col-span-5">
-          <div className="hero-enter group relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--accent)]">
-            <Image
-              src={profile.photoUrl}
-              alt={`${profile.name} — ${profile.role}`}
-              fill
-              priority
-              sizes="(max-width: 768px) 90vw, 384px"
-              className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-            />
+          <div className="hero-enter glass-surface group relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl border border-[var(--border)] p-2 transition-colors duration-300 hover:border-[var(--accent)]">
+            <div className="relative h-full w-full overflow-hidden rounded-2xl">
+              <Image
+                src={profile.photoUrl}
+                alt={`${profile.name} — ${profile.role}`}
+                fill
+                priority
+                sizes="(max-width: 768px) 90vw, 384px"
+                className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+            </div>
           </div>
         </ParallaxLayer>
       </div>

@@ -83,11 +83,11 @@ export function TimelineProgress({ children }: { children: ReactNode }) {
         aria-hidden="true"
         className="absolute top-2 bottom-2 left-[11px] w-px bg-[var(--border)]"
       />
-      {/* Animated scroll-scrubbed progress line */}
+      {/* Animated scroll-scrubbed progress line with subtle glow */}
       <div
         ref={lineRef}
         aria-hidden="true"
-        className="absolute top-2 bottom-2 left-[11px] w-[2px] -translate-x-[0.5px] bg-[var(--accent)]"
+        className="absolute top-2 bottom-2 left-[11px] w-[2px] -translate-x-[0.5px] bg-[var(--accent)] shadow-[0_0_12px_var(--accent)]"
       />
       <div className="space-y-8">{children}</div>
     </div>

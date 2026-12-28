@@ -36,7 +36,7 @@ export function StackSection({
             {skills.map((skill) => (
               <HoverCard
                 key={skill.id}
-                className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-200 hover:border-[var(--accent)]"
+                className="glass-surface group rounded-xl border border-[var(--border)] transition-colors duration-200 hover:border-[var(--accent)]"
               >
                 <div className="relative z-10 flex items-center gap-3 px-3.5 py-3 text-sm font-medium text-[var(--text)]">
                   {skill.iconUrl && (

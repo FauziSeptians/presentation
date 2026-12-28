@@ -52,7 +52,7 @@ export function WorkSection({
           {projects.map((project) => (
             <HoverCard
               key={project.id}
-              className="group flex flex-col justify-between rounded-2xl border border-[var(--border)] bg-[var(--surface)] transition-colors duration-300 hover:border-[var(--accent)] lg:w-[440px] lg:shrink-0"
+              className="glass-surface group flex flex-col justify-between rounded-2xl border border-[var(--border)] transition-colors duration-300 hover:border-[var(--accent)] lg:w-[440px] lg:shrink-0"
             >
               <article className="relative z-10 flex flex-1 flex-col justify-between">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--bg)]">
